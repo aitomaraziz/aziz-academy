@@ -1,0 +1,33 @@
+{
+  "appId": "com.aziz.smartacademy",
+  "productName": "أكاديمية عزيز الذكية",
+  "directories": {
+    "output": "../dist"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "../assets/icons/icon.ico"
+  },
+  "mac": {
+    "target": ["dmg"],
+    "icon": "../assets/icons/icon.icns"
+  },
+  "linux": {
+    "target": ["AppImage", "deb"],
+    "icon": "../assets/icons"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "أكاديمية عزيز الذكية",
+    "language": "Arabic",
+    "unicode": true
+  }
+}

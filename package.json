@@ -1,0 +1,46 @@
+{
+  "name": "aziz-smart-academy",
+  "version": "1.0.0",
+  "description": "منصة عزيز للتعليم عن بعد - Aziz Smart Academy Platform",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "frontend": "cd app/frontend && npm start",
+    "backend": "cd app/backend && npm start",
+    "build:frontend": "cd app/frontend && npm run build",
+    "build:exe": "cd app/backend && npx pkg . --targets node18-win-x64 --output AzizAcademyServer.exe --public-packages \"*\" --public",
+    "build:desktop": "npm run build:exe && npm run start"
+  },
+  "build": {
+    "appId": "com.aziz.smartacademy",
+    "productName": "أكاديمية عزيز الذكية",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "app/backend/AzizAcademyServer.exe",
+        "to": "AzizAcademyServer.exe"
+      }
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "assets/icons/icon.ico"
+    },
+    "portable": {
+      "artifactName": "AzizSmartAcademy-${version}-portable.exe"
+    }
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "devDependencies": {
+    "electron": "25.7.0",
+    "electron-builder": "^24.6.4"
+  }
+}

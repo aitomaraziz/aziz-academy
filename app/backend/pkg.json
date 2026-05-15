@@ -1,0 +1,20 @@
+{
+  "name": "aziz-smart-academy-server",
+  "version": "1.0.0",
+  "description": "Aziz Smart Academy - Standalone Server",
+  "bin": "src/server.js",
+  "scripts": {
+    "build:exe": "pkg src/server.js --targets node18-win-x64 --output dist/AzizAcademy.exe --public-packages \"*\" --public"
+  },
+  "pkg": {
+    "assets": [
+      "node_modules/sql.js/dist/sql-wasm.wasm",
+      "../frontend/build/**/*"
+    ],
+    "scripts": [
+      "src/routes/*.js",
+      "src/middleware/*.js",
+      "src/database.js"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+*.exe
+*.EXE
+dist/
+build/
+__pycache__/
+*.pyc
+.env
+.env.local
+data/*.db
+data/*.db-journal
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+*.pdb
